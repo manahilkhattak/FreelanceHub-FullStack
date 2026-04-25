@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav_brand">FreelanceHub</div>
+        <div class="nav_links">
+            <a href="#" onclick="show_page('home')">Home</a>
+            <a href="#" onclick="show_page('services')">Services</a>
+            <a href="#" onclick="show_page('dashboard')">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="page_home" class="page">
+        <div class="hero">
+            <h1>Find the Best Freelance Services</h1>
+            <button onclick="show_page('services')">Browse Services</button>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="page_services" class="page hidden">
+        <div class="filters">
+            <input type="text" id="search_input" placeholder="Search services..." oninput="apply_filters()">
+            <select id="category_filter" onchange="apply_filters()">
+                <option value="all">All Categories</option>
+                <option value="design">Design</option>
+                <option value="development">Development</option>
+                <option value="marketing">Marketing</option>
+                <option value="video">Video</option>
+                <option value="writing">Writing</option>
+            </select>
+            <select id="sort_filter" onchange="apply_filters()">
+                <option value="none">Sort By</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+                <option value="rating">Rating</option>
+            </select>
+        </div>
+        <div id="services_grid" class="services_grid"></div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="page_dashboard" class="page hidden">
+        <h2>My Dashboard</h2>
+        <div class="dashboard_grid">
+            <div class="dashboard_section">
+                <h3>Saved Services</h3>
+                <div id="saved_list"></div>
+            </div>
+            <div class="dashboard_section">
+                <h3>Hired Services</h3>
+                <div id="hired_list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal_content">
+            <span onclick="close_modal()" class="close_btn">×</span>
+            <div id="modal_body"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
